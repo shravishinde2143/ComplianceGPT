@@ -98,6 +98,10 @@ left for the prototype is a run with Claude (needs API credit) and a click-throu
 
 ### Progress log
 
+- **2026-12-25** — Code pushed to GitHub (`shravishinde2143/ComplianceGPT`, branch `main`). Not in
+  the repo, by `.gitignore`: `.env`, virtualenvs, and generated data (PDFs, extracted text, chunks,
+  Qdrant index, manifests, eval cache); rebuild them with the setup steps below.
+
 - **2026-12-07** — Fixed the app failing to start: `venv` had been re-created with Python 3.13
   while every installed package was built for 3.14 (`No module named
   'pydantic_core._pydantic_core'`). Repointed it with `py -3.14 -m venv venv` (packages kept).
