@@ -1,0 +1,45 @@
+# ComplianceGPT — full dependency list
+# Install with: pip install -r requirements.txt
+
+# --- Stage 1: Scraping ---------------------------------------------------
+requests>=2.31
+beautifulsoup4>=4.12
+playwright>=1.44        # JS-rendered fallback scraper
+apscheduler>=3.10       # scheduled incremental extraction
+
+# --- Stage 2: PDF text extraction ----------------------------------------
+pymupdf>=1.24           # fast text + layout extraction (import name: fitz)
+pdfplumber>=0.11        # better for table-heavy circulars
+pytesseract>=0.3.10     # OCR for scanned PDFs (requires system tesseract-ocr)
+pillow>=10.3            # image handling for OCR page rendering
+
+# --- Stage 3: Chunking ----------------------------------------------------
+langchain-text-splitters>=0.2   # RecursiveCharacterTextSplitter etc.
+tiktoken>=0.7                    # token counting for chunk sizing
+
+# --- Stage 4: Embeddings ---------------------------------------------------
+sentence-transformers>=3.0   # self-hosted embeddings (bge-large-en, MiniLM)
+torch>=2.2                    # backend for sentence-transformers
+
+# --- Stage 5: Vector store --------------------------------------------------
+qdrant-client>=1.10      # vector DB (local embedded mode, or a Qdrant server in production)
+
+# --- Stage 6: Generation (LLM) ----------------------------------------------
+anthropic>=0.31           # Claude API client
+
+# --- Stage 7: Backend API ---------------------------------------------------
+fastapi>=0.111
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9   # file upload support in FastAPI
+pydantic>=2.7
+
+# --- Stage 8: Frontend (prototype) ------------------------------------------
+streamlit>=1.36
+
+# --- Stage 9: Metadata DB ----------------------------------------------------
+sqlalchemy>=2.0
+# psycopg2-binary>=2.9    # uncomment if using Postgres instead of SQLite
+
+# --- Dev / testing -----------------------------------------------------------
+pytest>=8.2
+python-dotenv>=1.0

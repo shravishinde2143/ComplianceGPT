@@ -1,0 +1,13 @@
+# Alternative to scheduler.py: OS-level cron, for a Linux server you control.
+# Use ONE approach — either this file's cron entries, OR `python scheduler.py`
+# running as a background/systemd service. Not both.
+#
+# Install with:
+#   crontab -e
+#   (paste the lines below, adjusting the path to run_scraper.sh)
+#
+# Daily shallow crawl at 07:00 — catches new + changed documents cheaply
+0 7 * * * /path/to/compliancegpt/scraper/run_scraper.sh shallow >> /path/to/compliancegpt/data/cron.log 2>&1
+
+# Weekly deep crawl, Sunday at 03:00 — full backfill sweep
+0 3 * * 0 /path/to/compliancegpt/scraper/run_scraper.sh deep >> /path/to/compliancegpt/data/cron.log 2>&1
